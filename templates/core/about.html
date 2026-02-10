@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Sobre - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                <div class="rounded-circle bg-gradient d-inline-flex align-items-center justify-content-center" style="width: 200px; height: 200px; background: var(--primary-gradient); overflow: hidden;">
+                    {% if about and about.profile_image %}
+                        <img src="{{ about.profile_image.url }}" alt="{{ about.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        <i class="fas fa-user fa-5x text-white"></i>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <h1 class="section-title">{{ about.title|default:"Sobre Mim" }}</h1>
+                {% if about %}
+                    <div class="mt-4">
+                        {{ about.description|linebreaks }}
+                    </div>
+                {% else %}
+                    <p class="lead mt-4">
+                        Sou um desenvolvedor apaixonado por criar soluções digitais inovadoras. 
+                        Com experiência em desenvolvimento web, mobile e ciência de dados, 
+                        busco sempre entregar projetos de alta qualidade.
+                    </p>
+                    <p class="text-muted">
+                        Minha jornada na programação começou há alguns anos, e desde então 
+                        venho aprimorando minhas habilidades em diversas tecnologias. 
+                        Acredito no poder da tecnologia para transformar ideias em realidade.
+                    </p>
+                {% endif %}
+                <div class="mt-4">
+                    <a href="{% url 'contact:form' %}" class="btn btn-primary me-2">
+                        <i class="fas fa-envelope me-2"></i>Entre em Contato
+                    </a>
+                    <a href="{% url 'projects:list' %}" class="btn btn-outline-light">
+                        <i class="fas fa-folder-open me-2"></i>Ver Projetos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background: var(--card-bg);">
+    <div class="container">
+        <h2 class="section-title">Minha Jornada</h2>
+        <div class="timeline mt-5">
+            {% for event in timeline_events %}
+            <div class="row timeline-item mb-5">
+                <div class="col-md-2 text-md-end">
+                    <div class="timeline-date fw-bold text-primary">{{ event.date }}</div>
+                </div>
+                <div class="col-md-1 position-relative text-center d-none d-md-block">
+                    <div class="timeline-point rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; margin: 0 auto; z-index: 2; position: relative;">
+                        <i class="{{ event.icon }} text-white"></i>
+                    </div>
+                    {% if not forloop.last %}
+                    <div class="timeline-line bg-secondary opacity-25" style="width: 2px; height: 100%; position: absolute; left: 50%; top: 40px; transform: translateX(-50%); z-index: 1;"></div>
+                    {% endif %}
+                </div>
+                <div class="col-md-9">
+                    <div class="card border-0 shadow-sm timeline-card">
+                        <div class="card-body">
+                            <h5 class="card-title text-white">{{ event.title }}</h5>
+                            <p class="card-text text-muted">{{ event.description|linebreaks }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">Nenhum evento registrado na linha do tempo ainda.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

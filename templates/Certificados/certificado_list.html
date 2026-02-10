@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Certificados - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-4">Meus Certificados</h1>
+        
+        <!-- Estatísticas -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-certificate fa-2x mb-3" style="color: var(--accent);"></i>
+                        <h3 class="mb-0">{{ total_certificados }}</h3>
+                        <p class="text-muted mb-0">Certificados</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-clock fa-2x mb-3" style="color: var(--accent);"></i>
+                        <h3 class="mb-0">{{ total_horas }}h</h3>
+                        <p class="text-muted mb-0">Carga Horária Total</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body py-4">
+                        <i class="fas fa-road fa-2x mb-3" style="color: var(--accent);"></i>
+                        <h3 class="mb-0">{{ roadmaps|length }}</h3>
+                        <p class="text-muted mb-0">Roadmaps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Roadmaps -->
+        {% for roadmap in roadmaps %}
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.05);">
+                <div>
+                    <i class="{{ roadmap.icon }} me-2" style="color: var(--accent);"></i>
+                    <strong>{{ roadmap.name }}</strong>
+                    <span class="badge bg-secondary ms-2">{{ roadmap.certificados.count }} certificados</span>
+                </div>
+                <a href="{{ roadmap.get_absolute_url }}" class="btn btn-outline-light btn-sm">
+                    Ver Roadmap <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="card-body">
+                {% if roadmap.description %}
+                <p class="text-muted mb-3">{{ roadmap.description }}</p>
+                {% endif %}
+                
+                <div class="row g-3">
+                    {% for cert in roadmap.certificados.all|slice:":3" %}
+                    <div class="col-md-4">
+                        <div class="card h-100" style="background: rgba(255,255,255,0.03);">
+                            {% with img_url=cert.get_display_image_url %}
+                            {% if img_url %}
+                            <img src="{{ img_url }}" class="card-img-top" alt="{{ cert.title }}" style="height: 120px; object-fit: cover;">
+                            {% else %}
+                            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 120px;">
+                                <i class="fas fa-certificate fa-2x text-muted"></i>
+                            </div>
+                            {% endif %}
+                            {% endwith %}
+                            <div class="card-body">
+                                <h6 class="card-title mb-2">{{ cert.title|truncatewords:6 }}</h6>
+                                <p class="text-muted small mb-2">{{ cert.issuer }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-primary">{{ cert.workload_hours }}h</span>
+                                    <a href="{{ cert.get_absolute_url }}" class="btn btn-sm btn-outline-light">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <p class="text-muted text-center mb-0">Nenhum certificado neste roadmap ainda.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if roadmap.certificados.count > 3 %}
+                <div class="text-center mt-3">
+                    <a href="{{ roadmap.get_absolute_url }}" class="btn btn-outline-light btn-sm">
+                        Ver todos os {{ roadmap.certificados.count }} certificados
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="text-center py-5">
+            <i class="fas fa-certificate fa-4x text-muted mb-3"></i>
+            <h3>Nenhum roadmap criado ainda</h3>
+            <p class="text-muted">Certificados serão adicionados em breve!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

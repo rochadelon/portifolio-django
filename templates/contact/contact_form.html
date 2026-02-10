@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Contato - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="section-title mb-4">Entre em Contato</h1>
+                <p class="lead text-muted mb-5">
+                    Tem uma ideia de projeto ou quer conversar? Envie uma mensagem!
+                </p>
+                
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label for="id_name" class="form-label">Nome</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="id_name" name="name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_email" class="form-label">Email</label>
+                                <input type="email" class="form-control bg-dark text-light border-secondary" id="id_email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="id_subject" class="form-label">Assunto</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="id_subject" name="subject" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="id_message" class="form-label">Mensagem</label>
+                                <textarea class="form-control bg-dark text-light border-secondary" id="id_message" name="message" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="row mt-5 text-center">
+                    <div class="col-md-4">
+                        <i class="fas fa-envelope fa-2x mb-3" style="color: var(--accent);"></i>
+                        <p>email@exemplo.com</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-map-marker-alt fa-2x mb-3" style="color: var(--accent);"></i>
+                        <p>São Paulo, Brasil</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fab fa-linkedin fa-2x mb-3" style="color: var(--accent);"></i>
+                        <p>LinkedIn</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

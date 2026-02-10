@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Mensagem Enviada - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container text-center">
+        <div class="py-5">
+            <i class="fas fa-check-circle fa-5x mb-4" style="color: #28a745;"></i>
+            <h1 class="mb-3">Mensagem Enviada!</h1>
+            <p class="lead text-muted mb-4">
+                Obrigado por entrar em contato. Responderei o mais breve possível.
+            </p>
+            <a href="{% url 'core:index' %}" class="btn btn-primary">
+                <i class="fas fa-home me-2"></i>Voltar ao Início
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

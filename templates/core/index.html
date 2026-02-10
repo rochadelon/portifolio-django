@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Início - Portfólio{% endblock %}
+{% load project_extras %}
+
+{% block content %}
+<section class="hero-section text-center py-5 mt-5">
+    <div class="container">
+        <h1 class="display-1 fw-bold mb-2">ALAN DELON SOUSA ROCHA</h1>
+        <h2 class="h3 mb-4" style="color: var(--text-primary); letter-spacing: 2px;">DESENVOLVEDOR FULL-STACK</h2>
+        <p class="lead mb-4 text-muted px-5 mx-auto" style="max-width: 800px;">
+            Transformando dados em insights e ideias em produtos.
+        </p>
+        <p class="h5 mb-5" style="color: var(--accent-cyan); letter-spacing: 1px;">
+            Python • Django • PostgreSQL • Machine Learning
+        </p>
+        <div class="d-flex justify-content-center gap-3 mb-5">
+            <a href="{% url 'projects:list' %}" class="btn btn-primary btn-lg">
+                EXPLORAR PROJETOS
+            </a>
+            <a href="{% url 'contact:form' %}" class="btn btn-outline-primary btn-lg">
+                CONTATO
+            </a>
+        </div>
+        
+        <!-- Trust Bar / Social Proof -->
+        <div class="row justify-content-center mt-5 pt-5 opacity-50 text-uppercase text-muted" style="font-size: 0.8rem; letter-spacing: 2px;">
+            <div class="col-auto px-4">#1 Ferramenta Dev</div>
+            <div class="col-auto px-4">1M+ Implantações</div>
+            <div class="col-auto px-4">20TB+ Dados Processados</div>
+            <div class="col-auto px-4">Código Aberto</div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mt-5">
+    <div class="container">
+        <h2 class="section-title">Projetos Principais</h2>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <i class="fas fa-cube fa-2x text-muted"></i>
+                            <span class="badge rounded-pill bg-dark-subtle text-muted border border-secondary">v1.0</span>
+                        </div>
+                        <h5 class="card-title mb-1">{{ project.title }}</h5>
+                        <p class="text-muted small mb-3" style="color: var(--accent-yellow) !important;">{{ project.tagline }}</p>
+                        
+                        <div class="mb-3">
+                            {% for tech in project.technologies|split|slice:":3" %}
+                            <span class="badge bg-dark border border-secondary text-secondary me-1" style="font-size: 0.7rem;">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <p class="card-text mb-4 text-muted">{{ project.description|truncatewords:15 }}</p>
+                        <a href="{{ project.get_absolute_url }}" class="text-decoration-none fw-bold" style="color: var(--accent-cyan);">
+                            VER DETALHES <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Nenhum projeto encontrado.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mb-5">
+    <div class="container">
+        <h2 class="section-title">TECNOLOGIAS</h2>
+        <div class="row g-4 pt-3">
+            <div class="col-md-3">
+                <div class="p-3 border border-secondary rounded text-center">
+                    <i class="fab fa-python fa-2x mb-2" style="color: var(--text-primary);"></i>
+                    <div class="fw-bold">PYTHON</div>
+                    <div class="text-muted small">Backend Principal</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 border border-secondary rounded text-center">
+                    <i class="fab fa-js fa-2x mb-2" style="color: var(--text-primary);"></i>
+                    <div class="fw-bold">JAVASCRIPT</div>
+                    <div class="text-muted small">Lógica Frontend</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 border border-secondary rounded text-center">
+                    <i class="fas fa-database fa-2x mb-2" style="color: var(--text-primary);"></i>
+                    <div class="fw-bold">SQL</div>
+                    <div class="text-muted small">Persistência de Dados</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-3 border border-secondary rounded text-center">
+                    <i class="fas fa-server fa-2x mb-2" style="color: var(--text-primary);"></i>
+                    <div class="fw-bold">DJANGO</div>
+                    <div class="text-muted small">Framework</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

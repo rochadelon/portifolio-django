@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ certificado.title }} - Certificados{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-decoration-none">Início</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'certificados:list' %}" class="text-decoration-none">Certificados</a></li>
+                <li class="breadcrumb-item"><a href="{{ certificado.roadmap.get_absolute_url }}" class="text-decoration-none">{{ certificado.roadmap.name }}</a></li>
+                <li class="breadcrumb-item active">{{ certificado.title|truncatewords:5 }}</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                {% with img_url=certificado.get_display_image_url %}
+                {% if img_url %}
+                <img src="{{ img_url }}" class="img-fluid rounded mb-4" alt="{{ certificado.title }}" style="width: 100%; max-height: 400px; object-fit: contain; background: rgba(255,255,255,0.05);">
+                {% endif %}
+                {% endwith %}
+                
+                <h1 class="mb-3">{{ certificado.title }}</h1>
+                
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="badge bg-primary"><i class="fas fa-building me-1"></i>{{ certificado.issuer }}</span>
+                    <span class="badge bg-secondary"><i class="fas fa-clock me-1"></i>{{ certificado.workload_hours }} horas</span>
+                    <span class="badge bg-info"><i class="fas fa-calendar me-1"></i>{{ certificado.issue_date|date:"d/m/Y" }}</span>
+                    {% if certificado.is_featured %}
+                    <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i>Destacado</span>
+                    {% endif %}
+                </div>
+                
+                {% if certificado.description %}
+                <div class="mb-4">
+                    <h5>Descrição</h5>
+                    {{ certificado.description|linebreaks }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4"><i class="fas fa-info-circle me-2"></i>Detalhes</h5>
+                        
+                        <p><strong>Emissor:</strong><br>{{ certificado.issuer }}</p>
+                        <p><strong>Carga Horária:</strong><br>{{ certificado.workload_hours }} horas</p>
+                        <p><strong>Data de Emissão:</strong><br>{{ certificado.issue_date|date:"d/m/Y" }}</p>
+                        
+                        {% if certificado.expiry_date %}
+                        <p><strong>Validade:</strong><br>{{ certificado.expiry_date|date:"d/m/Y" }}</p>
+                        {% endif %}
+                        
+                        {% if certificado.credential_id %}
+                        <p><strong>ID da Credencial:</strong><br><code>{{ certificado.credential_id }}</code></p>
+                        {% endif %}
+                        
+                        <hr class="my-4">
+                        
+                        {% if certificado.pdf_file %}
+                        <a href="{{ certificado.pdf_file.url }}" target="_blank" class="btn btn-primary w-100 mb-2">
+                            <i class="fas fa-file-pdf me-2"></i>Ver PDF
+                        </a>
+                        {% endif %}
+                        
+                        {% if certificado.credential_url %}
+                        <a href="{{ certificado.credential_url }}" target="_blank" class="btn btn-success w-100 mb-2">
+                            <i class="fas fa-external-link-alt me-2"></i>Verificar Credencial
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h6 class="card-title"><i class="{{ certificado.roadmap.icon }} me-2"></i>Roadmap</h6>
+                        <a href="{{ certificado.roadmap.get_absolute_url }}" class="text-decoration-none">
+                            {{ certificado.roadmap.name }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="{{ certificado.roadmap.get_absolute_url }}" class="btn btn-outline-light mt-4">
+            <i class="fas fa-arrow-left me-2"></i>Voltar para {{ certificado.roadmap.name }}
+        </a>
+    </div>
+</section>
+{% endblock %}

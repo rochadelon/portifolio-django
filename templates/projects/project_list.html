@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Projetos - Portfólio{% endblock %}
+{% load project_extras %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title">Meus Projetos</h1>
+        
+        <div class="row g-4 mt-5">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 bg-dark-subtle">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge rounded-pill border border-secondary text-secondary" style="background: rgba(255,255,255,0.05);">{{ project.get_category_display|upper }}</span>
+                            <div class="d-flex gap-2">
+                                {% if project.github_url %}<a href="{{ project.github_url }}" class="text-secondary"><i class="fab fa-github"></i></a>{% endif %}
+                                {% if project.live_url %}<a href="{{ project.live_url }}" class="text-secondary"><i class="fas fa-external-link-alt"></i></a>{% endif %}
+                            </div>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold mb-2 text-white">{{ project.title }}</h5>
+                        <p class="small mb-3" style="color: var(--accent-yellow); letter-spacing: 0.5px;">{{ project.tagline }}</p>
+                        
+                        <p class="card-text text-muted mb-4">{{ project.description|truncatewords:20 }}</p>
+                        
+                        <div class="mt-auto">
+                            <div class="mb-4">
+                                {% for tech in project.technologies|split|slice:":4" %}
+                                <span class="badge border border-secondary text-secondary me-1 fw-normal" style="font-family: var(--font-mono); font-size: 0.7rem; background: transparent;">{{ tech }}</span>
+                                {% endfor %}
+                            </div>
+                            
+                            <a href="{{ project.get_absolute_url }}" class="btn btn-outline-primary w-100 fw-bold">
+                                VER ESTUDO DE CASO
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5 opactiy-50">
+                <i class="fas fa-terminal fa-3x text-muted mb-3"></i>
+                <h3 class="text-muted">SEM PROJETOS</h3>
+                <p class="text-secondary">Nenhum projeto encontrado no registro.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if is_paginated %}
+        <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+                {% endif %}
+                <li class="page-item active">
+                    <span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                </li>
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Próximo</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

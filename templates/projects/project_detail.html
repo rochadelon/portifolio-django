@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} - Portfólio{% endblock %}
+{% load project_extras %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:index' %}" class="text-decoration-none">Início</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'projects:list' %}" class="text-decoration-none">Projetos</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+            </ol>
+        </nav>
+        
+        <div class="row">
+            <div class="col-lg-12 text-center mb-5">
+                <span class="badge border border-secondary text-secondary mb-3">{{ project.get_category_display|upper }}</span>
+                <h1 class="display-3 fw-bold text-uppercase mb-2 text-white">{{ project.title }}</h1>
+                <h2 class="h4 mb-4" style="color: var(--accent-yellow);">{{ project.tagline }}</h2>
+                
+                <div class="d-flex justify-content-center gap-3 mb-5">
+                    {% if project.live_url %}
+                    <a href="{{ project.live_url }}" target="_blank" class="btn btn-primary px-4">
+                        <i class="fas fa-play me-2"></i>VER DEMO
+                    </a>
+                    {% endif %}
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline-light px-4">
+                        <i class="fab fa-github me-2"></i>CÓDIGO
+                    </a>
+                    {% endif %}
+                    {% if project.notebook_url %}
+                    <a href="{{ project.notebook_url }}" target="_blank" class="btn btn-outline-warning px-4">
+                        <i class="fas fa-book me-2"></i>NOTEBOOK
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                {% if project.thumbnail %}
+                <img src="{{ project.thumbnail.url }}" class="img-fluid rounded border border-secondary mb-5" alt="{{ project.title }}" style="width: 100%;">
+                {% endif %}
+                
+                {% if project.situation %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">SITUAÇÃO / PROBLEMA</h3>
+                    <p class="text-secondary lead">{{ project.situation|linebreaks }}</p>
+                </div>
+                {% elif project.problem %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">SITUAÇÃO / PROBLEMA</h3>
+                    <p class="text-secondary lead">{{ project.problem|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.task %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">TAREFA / OBJETIVO</h3>
+                    <p class="text-secondary">{{ project.task|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.action %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">AÇÃO / IMPLEMENTAÇÃO</h3>
+                    <p class="text-secondary">{{ project.action|linebreaks }}</p>
+                </div>
+                {% elif project.solution %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">AÇÃO / IMPLEMENTAÇÃO</h3>
+                    <p class="text-secondary">{{ project.solution|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.result %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">RESULTADO</h3>
+                    <p class="text-secondary">{{ project.result|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                {% if project.presentation_slides %}
+                <div class="mb-5">
+                    <h3 class="section-title h5 text-primary">APRESENTAÇÃO</h3>
+                    <div class="ratio ratio-16x9 border border-secondary rounded overflow-hidden mb-2">
+                        <iframe src="{{ project.presentation_slides.url }}" title="Apresentação do Projeto" allowfullscreen></iframe>
+                    </div>
+                    <div class="text-end">
+                        <a href="{{ project.presentation_slides.url }}" target="_blank" class="btn btn-sm btn-outline-light">
+                            <i class="fas fa-file-pdf me-2"></i>Baixar PDF
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="mb-5">
+                    <h3 class="section-title h5">DETALHES COMPLETOS</h3>
+                    <div class="text-secondary">
+                        {{ project.description|linebreaks }}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                {% if project.metrics %}
+                <div class="card bg-dark-subtle border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="h6 text-uppercase text-muted mb-3">Métricas Principais</h4>
+                        <div class="display-6 fw-bold text-white mb-1">{{ project.metrics }}</div>
+                        <small class="text-success"><i class="fas fa-arrow-up me-1"></i>Performance Otimizada</small>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="card bg-transparent border border-secondary mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="h6 text-uppercase text-muted mb-3">Tecnologias</h4>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for tech in project.technologies|split %}
+                            <span class="badge border border-secondary text-secondary fw-normal p-2">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="{% url 'projects:list' %}" class="btn btn-outline-light mt-4">
+            <i class="fas fa-arrow-left me-2"></i>Voltar para Projetos
+        </a>
+    </div>
+</section>
+{% endblock %}

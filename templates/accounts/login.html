@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Entrar
+                        </h2>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label">Usuário</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary" id="id_username" name="username" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="id_password" class="form-label">Senha</label>
+                                <input type="password" class="form-control bg-dark text-light border-secondary" id="id_password" name="password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">
+                                Entrar
+                            </button>
+                        </form>
+                        
+                        <p class="text-center text-muted mt-3 mb-0">
+                            Não tem conta? <a href="{% url 'accounts:signup' %}" class="text-decoration-none">Cadastre-se</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

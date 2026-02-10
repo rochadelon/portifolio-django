@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil - Portfólio{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <div class="text-center mb-4">
+                            <div class="rounded-circle bg-gradient d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px; background: var(--primary-gradient);">
+                                <i class="fas fa-user fa-3x text-white"></i>
+                            </div>
+                            <h2>{{ user.username }}</h2>
+                            <p class="text-muted">{{ user.email }}</p>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <h4>Membro desde</h4>
+                                <p class="text-muted">{{ user.date_joined|date:"d/m/Y" }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Nome</h4>
+                                <p class="text-muted">{{ user.get_full_name|default:"Não informado" }}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Status</h4>
+                                <span class="badge bg-success">Ativo</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="{% url 'accounts:logout' %}" class="btn btn-outline-danger">
+                                <i class="fas fa-sign-out-alt me-2"></i>Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
